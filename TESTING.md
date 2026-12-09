@@ -1,4 +1,4 @@
-# Castle Crasher Lab v1.0.0 — acceptance checks
+# Castle Crasher Lab v1.0.1 — acceptance checks
 
 1. Extract the ZIP, open the folder containing `index.html` and start `python3 -m http.server 8000 --bind 127.0.0.1`. Open http://localhost:8000/.
 2. Verify Student Mode does not show the teacher-reference section.
@@ -43,5 +43,12 @@ The exact reference files have been copied without modification. JSON, XML, meta
 
 ## Release check
 
-- Verify both pages display the shared Castle Crasher favicon and version 1.0.0.
+- Verify both pages display the shared Castle Crasher favicon and version 1.0.1.
 - Before publishing, confirm the local and Chromebook experience and check all relative asset links.
+
+## Teacher Access password
+
+- In a new tab, try an incorrect password, then Cancel; teacher solutions must remain hidden.
+- Enter the correct classroom password and confirm the banner and solutions appear. Navigate between the two labs; Teacher Mode should remain active in the same tab.
+- Return to Student Mode; navigate back and forth, including browser history. The teacher sections must remain hidden until unlocked again.
+- Verify both default dynamic teacher examples still show eight green Matches Rubric results.

@@ -1,7 +1,7 @@
 # VEXcode VR Castle Crasher Lab
 
 **PLTW Gateway · Automation and Robotics — Independent classroom resource**  
-Version 1.0.0 · Mike Amante · Technology Education · Perry Junior High School
+Version 1.0.1 · Mike Amante · Technology Education · Perry Junior High School
 
 A static instructional companion to VEXcode VR and the [VEXcode VR Drawing Lab](https://mamante.github.io/vexcode-vr-drawing-lab/). Students plan, program, test, and refine fixed routes and sensor-based autonomous algorithms. The lab supplements actual execution in VEXcode VR; it is not a physics simulator.
 
@@ -25,7 +25,7 @@ Student work is not automatically saved. Download it before refreshing or leavin
 
 ## Teacher Mode
 
-Use **Teacher Access** in the footer. The top banner provides **Show Solution** and **Return to Student Mode**. The mode is shared between pages during a browser session. It is an instructional convenience, not authentication: all static files, including teacher examples, are publicly accessible when hosted publicly. Do not publish confidential assessments or student information.
+Use **Teacher Access** in the footer and enter the classroom teacher password (the same as Drawing Lab). The top banner provides **Show Solution** and **Return to Student Mode**. The mode is shared between pages during a browser session. The password is a classroom deterrent, not authentication: all static files, including teacher examples, are publicly accessible when hosted publicly. Do not publish confidential assessments or student information.
 
 ### Fixed Castle Crasher: tested reference programs
 
@@ -59,7 +59,7 @@ The teacher confirmed that both programs work in VEXcode VR. Both match all eigh
 Extract the release ZIP, then run:
 
 ```bash
-cd "$HOME/Downloads/Castle_Crasher_Lab_v1.0.0" && python3 -m http.server 8000 --bind 127.0.0.1
+cd "$HOME/Downloads/Castle_Crasher_Lab_v1.0.1" && python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open http://localhost:8000/. Stop the server with Control+C.
@@ -78,6 +78,7 @@ Repository name: `vexcode-vr-castle-crasher-lab`. Publish the contents of this f
 | `favicon.ico`, `favicon.png`, `icon-512.png` | Shared browser and bookmark icons using existing artwork |
 | `reference-projects/` | Four teacher-tested fixed projects |
 | `test-projects/` | Two teacher-tested dynamic projects, short import diagnostic and Python references |
+| `teacher-access.js` | Shared classroom password dialog (not secure authentication) |
 | `test-*.js`, `TESTING.md` | Regression tests and classroom acceptance checklist |
 
 ## Tests

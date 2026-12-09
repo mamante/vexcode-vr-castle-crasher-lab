@@ -18,3 +18,57 @@
 
 /* Shared Learning Labs footer, modeled on the Drawing Lab. */
 .lab-footer{padding:0 20px 40px;font-size:16px;color:#354253}.footer-help{border-top:1px solid var(--border);padding:26px 22px 14px}.footer-help h2{padding-bottom:15px;border-bottom:1px solid var(--border);margin-bottom:14px}.footer-help-content{max-width:900px;margin:auto}.footer-help-content ul{margin:6px 0 14px;padding-left:25px}.footer-help-content li{margin:6px 0}.footer-help-content p{margin:10px 0}.footer-contact{border-top:1px solid var(--border);margin:0 22px;padding-top:20px}.footer-contact address{font-style:normal;line-height:1.55}.footer-contact address strong{display:inline-block;font-size:18px;color:var(--navy);margin-bottom:3px}.footer-disclaimer{font-size:13px;color:var(--muted);margin:14px 0 17px}.footer-contact .teacher-footer{justify-content:flex-start}.footer-contact #teacher{padding:11px 14px;font-size:15px;background:transparent}.footer-contact #teacherState{font-size:13px;color:var(--muted)}@media(max-width:780px){.lab-footer{padding:0 10px 28px}.footer-help{padding:20px 12px 12px}.footer-contact{margin:0 12px}}
+
+/* Shared Teacher Access dialog */
+.teacher-access-dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--border);border-radius:10px;padding:24px;color:#24364a;background:white;box-shadow:0 12px 48px #0003}
+.teacher-access-dialog::backdrop{background:#17283d80}
+.teacher-access-dialog label{display:block;margin:12px 0}
+.teacher-access-dialog input{display:block;width:100%;margin-top:6px;font:inherit;padding:9px;border:1px solid var(--border);border-radius:4px}
+.teacher-access-dialog [role=status]{color:#b42318;min-height:1.5em;font-size:14px}
+.teacher-access-dialog .controls{justify-content:flex-end}
+
+/* Drawing Lab dialog styling */
+.teacher-access-dialog {
+    width: min(370px, calc(100% - 32px));
+    border: 1px solid #aabbd0;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: none;
+}
+.teacher-access-dialog h2 {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+.teacher-access-dialog label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-weight: 600;
+}
+.teacher-access-dialog input {
+    flex: 1;
+    width: 0;
+    min-width: 120px;
+    margin: 0;
+    padding: 4px 6px;
+}
+.teacher-access-dialog [role=status]:empty {
+    display: none;
+}
+.teacher-access-dialog .controls {
+    justify-content: flex-start;
+    gap: 5px;
+    margin-top: 16px;
+}
+.teacher-access-dialog button,
+.teacher-access-dialog button.outline {
+    background: #2468ae;
+    color: white;
+    border: 1px solid #2468ae;
+    font-size: 16px;
+    padding: 10px 14px;
+}
+.teacher-access-dialog::backdrop {
+    background: #14263888;
+}

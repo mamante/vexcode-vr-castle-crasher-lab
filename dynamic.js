@@ -1,6 +1,6 @@
 'use strict';
 const D=DynamicCastle,$=id=>document.getElementById(id), el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
-let teacher=false,rules=[],studentDraft=null;try{teacher=sessionStorage.getItem('castle-teacher')==='yes'}catch{}
+let teacher=false,rules=[],studentDraft=null;try{teacher=sessionStorage.getItem('castle-teacher-v101')==='yes'}catch{}
 const option=(value,label)=>{const o=el('option',label);o.value=value;return o;};
 function fill(select,choices,value){select.replaceChildren(...Object.entries(choices).map(([k,v])=>option(k,v)));select.value=value;}
 function btn(text,fn,label){const b=el('button',text);b.type='button';b.className='outline';b.onclick=fn;if(label)b.setAttribute('aria-label',label);return b;}
@@ -28,8 +28,8 @@ function showTeacher(){ $('teacherPanel').hidden=!teacher;$('testedAlgorithms').
 function snapshot(){return {rules:rules.map(r=>({...r})),settings:Object.fromEntries(Object.keys(D.defaults).map(k=>[k,$(k).value])),fallback:$('fallback').value,pseudo:$('pseudo').value};}
 function restore(m){rules=m.rules.map(r=>({...r}));for(const [k,v] of Object.entries(m.settings))$(k).value=v;$('fallback').value=m.fallback;$('pseudo').value=m.pseudo;renderRules();}
 function loadExample(kind='boundary'){const m=D.example();if(kind==='basic'){m.settings.limit=300;m.rules=m.rules.filter(r=>r.condition!=='bumper');}restore({...m,pseudo:D.pseudocode(m)});runScenarioChecks();$('testedStatus').textContent=(kind==='basic'?'Basic Search':'Boundary-First')+' loaded into the rule builder. The original tested download remains unchanged.';}
-function setTeacher(v){if(v&&!teacher)studentDraft=snapshot();teacher=v;try{sessionStorage.setItem('castle-teacher',v?'yes':'no')}catch{}if(v){loadExample('boundary');showTeacher();window.scrollTo({top:0,behavior:'instant'});}else if(studentDraft){restore(studentDraft);studentDraft=null;}else{rules=[];for(const [k,n] of Object.entries(D.defaults))$(k).value=n;$('fallback').value='stop';$('pseudo').value='';renderRules();}if(!v)showTeacher();}
-$('teacher').onclick=()=>{if(!teacher&&!confirm('Teacher reference solutions are intended for educators. Continue?'))return;setTeacher(!teacher)};$('teacherReturn').onclick=()=>setTeacher(false);
+function setTeacher(v){if(v&&!teacher)studentDraft=snapshot();teacher=v;try{sessionStorage.setItem('castle-teacher-v101',v?'yes':'no')}catch{}if(v){loadExample('boundary');showTeacher();window.scrollTo({top:0,behavior:'instant'});}else if(studentDraft){restore(studentDraft);studentDraft=null;}else{rules=[];for(const [k,n] of Object.entries(D.defaults))$(k).value=n;$('fallback').value='stop';$('pseudo').value='';renderRules();}if(!v)showTeacher();}
+$('teacher').onclick=()=>{if(teacher)setTeacher(false);else CastleTeacherAccess.unlock(()=>setTeacher(true));};$('teacherReturn').onclick=()=>setTeacher(false);
 fill($('fallback'),D.actions,'stop');fill($('prediction'),{'':'Choose your prediction',...D.actions},'');
 for(const k of ['found','distance','edge','left','right'])$(k).addEventListener('input',sensors);
 for(const k of [...Object.keys(D.defaults),'fallback'])$(k).addEventListener('input',invalidate);
@@ -52,4 +52,4 @@ function trialMetrics(){const trials=readTrials().filter(r=>r.valid&&r.time!==nu
 $('addTrial').onclick=addTrial;$('saveTrials').onclick=()=>{try{const t=readTrials();if(t.some(r=>!r.valid))throw Error('Correct invalid times before downloading.');const body=t.filter(r=>r.time!==null||r.clear||r.safe||r.notes).map(r=>`Trial ${r.i}: ${r.time??'not recorded'} s | cleared: ${r.clear||'not recorded'} | stayed: ${r.safe||'not recorded'}\nNotes: ${r.notes}`).join('\n');download('Dynamic_Castle_Crasher_Trials.txt',plan()+'\n\nActual trial results:\n'+body+'\n\nReflection:\n'+$('reflection').value);$('trialStatus').textContent='Trial report downloaded.'}catch(e){$('trialStatus').textContent=e.message}};
 for(let i=0;i<5;i++)addTrial();sensors();renderRules();if(teacher){studentDraft=snapshot();loadExample('boundary');}showTeacher();
 // Restore the correct mode if a cached page is resumed after navigating between labs.
-window.addEventListener('pageshow',event=>{if(!event.persisted)return;let active=teacher;try{active=sessionStorage.getItem('castle-teacher')==='yes'}catch{}if(active!==teacher)setTeacher(active);else if(active){loadExample('boundary');showTeacher();}});
+window.addEventListener('pageshow',event=>{if(!event.persisted)return;let active=teacher;try{active=sessionStorage.getItem('castle-teacher-v101')==='yes'}catch{}if(active!==teacher)setTeacher(active);else if(active){loadExample('boundary');showTeacher();}});
