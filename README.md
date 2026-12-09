@@ -1,7 +1,7 @@
 # VEXcode VR Castle Crasher Lab
 
 **PLTW Gateway · Automation and Robotics — Independent classroom resource**  
-Version 1.0.1 · Mike Amante · Technology Education · Perry Junior High School
+Version 1.1.0 · Mike Amante · Technology Education · Perry Junior High School
 
 A static instructional companion to VEXcode VR and the [VEXcode VR Drawing Lab](https://mamante.github.io/vexcode-vr-drawing-lab/). Students plan, program, test, and refine fixed routes and sensor-based autonomous algorithms. The lab supplements actual execution in VEXcode VR; it is not a physics simulator.
 
@@ -11,6 +11,7 @@ A static instructional companion to VEXcode VR and the [VEXcode VR Drawing Lab](
 | --- | --- |
 | [Castle Crasher](index.html) | Coordinate geometry, headings, distances, route planning and sequential programming |
 | [Dynamic Castle Crasher](dynamic.html) | Sensor feedback, loops, conditional priority, autonomous decisions and randomized trials |
+| [Resources](resources.html) | Worked examples, coordinate geometry, sensors, programming techniques, debugging and official resources |
 | [Testing guide](TESTING.md) | Local acceptance, reference programs and exporter checks |
 
 ## Classroom workflow
@@ -59,7 +60,7 @@ The teacher confirmed that both programs work in VEXcode VR. Both match all eigh
 Extract the release ZIP, then run:
 
 ```bash
-cd "$HOME/Downloads/Castle_Crasher_Lab_v1.0.1" && python3 -m http.server 8000 --bind 127.0.0.1
+cd "$HOME/Downloads/Castle_Crasher_Lab_v1.1.0" && python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open http://localhost:8000/. Stop the server with Control+C.
@@ -79,13 +80,17 @@ Repository name: `vexcode-vr-castle-crasher-lab`. Publish the contents of this f
 | `reference-projects/` | Four teacher-tested fixed projects |
 | `test-projects/` | Two teacher-tested dynamic projects, short import diagnostic and Python references |
 | `teacher-access.js` | Shared classroom password dialog (not secure authentication) |
+| `resources.html`, `resources.css`, `resources.js` | Programming reference page and shared Teacher Mode controls |
+| `site-theme.css` | Shared Drawing Lab-inspired appearance |
 | `test-*.js`, `TESTING.md` | Regression tests and classroom acceptance checklist |
 
 ## Tests
 
-With Node.js installed, run `node test-engine.js`, `node test-dynamic.js`, and `node test-dynamic-export.js`. All three suites pass for this release package. Final local visual and Chromebook acceptance remain recommended before classroom publication.
+With Node.js installed, run `node test-engine.js`, `node test-dynamic.js`, and `node test-dynamic-export.js`. Run all three suites before publishing this release. Final local visual and Chromebook acceptance remain recommended before classroom publication.
 
 ## Resources
+
+- [Programming Resources](resources.html)
 
 - [VEXcode VR](https://vr.vex.com/)
 - [Crash the Castle activity](https://education.vex.com/stemlabs/vr/vr-activity-labs/getting-started-with-vexcode-vr/crash-the-castle)

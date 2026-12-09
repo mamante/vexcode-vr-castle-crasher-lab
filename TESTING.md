@@ -1,4 +1,4 @@
-# Castle Crasher Lab v1.0.1 — acceptance checks
+# Castle Crasher Lab v1.1.0 — acceptance checks
 
 1. Extract the ZIP, open the folder containing `index.html` and start `python3 -m http.server 8000 --bind 127.0.0.1`. Open http://localhost:8000/.
 2. Verify Student Mode does not show the teacher-reference section.
@@ -43,7 +43,7 @@ The exact reference files have been copied without modification. JSON, XML, meta
 
 ## Release check
 
-- Verify both pages display the shared Castle Crasher favicon and version 1.0.1.
+- Verify all three pages display the shared Castle Crasher favicon and version 1.1.0.
 - Before publishing, confirm the local and Chromebook experience and check all relative asset links.
 
 ## Teacher Access password
@@ -52,3 +52,12 @@ The exact reference files have been copied without modification. JSON, XML, meta
 - Enter the correct classroom password and confirm the banner and solutions appear. Navigate between the two labs; Teacher Mode should remain active in the same tab.
 - Return to Student Mode; navigate back and forth, including browser history. The teacher sections must remain hidden until unlocked again.
 - Verify both default dynamic teacher examples still show eight green Matches Rubric results.
+
+## Programming Resources page
+
+- Check all three navigation links and active-page indicators on every page.
+- Verify browser titles use `Page Name | VEXcode VR Castle Crasher Lab`.
+- Check the shared theme, icon, version, internal section links, official links, and mobile layout.
+- Unlock Teacher Mode on any page, navigate to Resources and back in the same tab, and confirm the mode persists. Exit Teacher Mode on Resources and confirm the activity solutions are hidden.
+- Confirm Resources contains practice examples only, not complete tested challenge solutions.
+- Confirm fixed and dynamic exports, six tested reference projects, and three regression suites are unchanged.
