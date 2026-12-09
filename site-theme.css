@@ -1,0 +1,256 @@
+
+/* Shared Drawing Lab-inspired classroom theme */
+
+@media screen {
+    :root {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #344054;
+        background: #eef0f3;
+        --navy: #183b60;
+        --blue: #246bbd;
+        --border: #cdd3dc;
+        --muted: #536174;
+    }
+
+    nav {
+        background: #2f80d8;
+        padding: 0 max(20px, calc((100% - 1120px)/2));
+        gap: 0;
+        min-height: 58px;
+        border-bottom: 1px solid #2369b4;
+        box-shadow: 0 1px 3px #0002;
+    }
+
+    nav strong {
+        background: #9b7026;
+        color: white;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        padding: 12px 18px;
+        font-size: 17px;
+        margin-right: auto;
+    }
+
+    nav a {
+        color: white;
+        padding: 19px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        border-bottom: 3px solid transparent;
+    }
+
+    nav a:hover {
+        background: #246dbd;
+    }
+
+    nav a[aria-current="page"] {
+        background: #e5f2ff;
+        color: #174c86;
+        border-bottom-color: #164f8e;
+        text-decoration: none;
+    }
+
+    header {
+        background: #d9ecfc;
+        color: #183b60;
+        padding: 36px max(22px, calc((100% - 1120px)/2));
+        min-height: 205px;
+        border-bottom: 1px solid #a9cce8;
+    }
+
+    header h1 {
+        font-size: clamp(30px, 4vw, 42px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: normal;
+        margin: 0;
+    }
+
+    header p {
+        color: #365c80;
+        margin: 12px 0;
+    }
+
+    .eyebrow {
+        color: #31597f;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    main {
+        max-width: 1160px;
+        padding: 20px;
+    }
+
+    .workspace {
+        gap: 16px;
+    }
+
+    .panel, .intro {
+        border: 1px solid #cdd3dc;
+        border-radius: 5px;
+        padding: 18px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 2px #00000008;
+    }
+
+    h2 {
+        font-size: 20px;
+        color: #344054;
+        border-bottom: 1px solid #e0e4e9;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+    }
+
+    button, .project-download {
+        background: #246bbd;
+        border-color: #246bbd;
+        border-radius: 4px;
+        font-family: inherit;
+        font-weight: 600;
+    }
+
+    button.outline {
+        background: #e9edf2;
+        color: #344054;
+        border: 1px solid #c6ced8;
+    }
+
+    input, select, textarea {
+        border-radius: 4px;
+        border-color: #b5bfcb;
+    }
+
+    label {
+        font-weight: 600;
+    }
+
+    a {
+        color: #205ca3;
+    }
+
+    th {
+        background: #eaf2fa;
+        color: #183b60;
+    }
+
+    .steps span {
+        background: #edf4fc;
+        border-color: #b8cfe5;
+        color: #183b60;
+    }
+
+    .blocks {
+        background-color: #f8f9fa;
+        background-image:
+            radial-gradient(#c9ced6 0.8px, transparent 0.8px);
+        background-size: 16px 16px;
+        border: 1px solid #d3d8df;
+        border-radius: 4px;
+    }
+
+    .teacher-banner {
+        background: #fff0c7;
+        color: #624500;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .teacher-banner button {
+        background: transparent;
+        color: #624500;
+        border: 0;
+        text-decoration: underline;
+    }
+
+    .lab-footer {
+        max-width: 1120px;
+        margin: 24px auto;
+        padding: 24px;
+        color: #536174;
+        font-size: 14px;
+    }
+
+    .footer-contact #teacher {
+        color: #245c95;
+        border: 1px solid #aabbd0;
+        background: transparent;
+    }
+
+    .footer-help-content {
+        max-width: 720px;
+    }
+
+    .teacher-access-dialog {
+        width: min(350px, calc(100% - 32px));
+        padding: 24px;
+        border: 1px solid #aabbd0;
+        border-radius: 8px;
+        box-shadow: none;
+    }
+
+    .teacher-access-dialog label {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        color: #111;
+    }
+
+    .teacher-access-dialog input {
+        flex: 1 1 145px;
+        width: 0;
+        min-width: 100px;
+        padding: 4px 6px;
+        margin: 0;
+    }
+
+    .teacher-access-dialog .controls {
+        justify-content: flex-start;
+        margin-top: 16px;
+    }
+
+    .teacher-access-dialog button,
+    .teacher-access-dialog button.outline {
+        background: #246bbd;
+        border-color: #246bbd;
+        color: white;
+    }
+
+    .teacher-access-dialog [role=status]:empty {
+        display: none;
+    }
+
+    .teacher-access-dialog::backdrop {
+        background: #14263888;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    nav {
+        padding: 0 12px;
+    }
+
+    nav strong {
+        width: 100%;
+        white-space: normal;
+    }
+
+    nav a {
+        padding: 12px 10px;
+    }
+
+    header {
+        min-height: 0;
+        padding: 26px 20px;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    .panel, .intro {
+        padding: 14px;
+    }
+}
