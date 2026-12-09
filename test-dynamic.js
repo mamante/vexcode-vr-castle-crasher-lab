@@ -1,0 +1,8 @@
+const assert=require('node:assert/strict'),D=require('./dynamic-engine.js');const m=D.example(),s={red:false,found:true,distance:400,left:false,right:false};assert.equal(D.decide(m,s).action,'advance');assert.equal(D.decide(m,{...s,red:true,left:true}).action,'retreat');assert.equal(D.decide(m,{...s,found:false}).action,'scan');assert.equal(D.decide(m,{...s,left:true}).action,'push');assert.equal(D.decide(m,{...s,distance:800}).action,'advance');assert.equal(D.decide(m,{...s,distance:801}).action,'scan');assert(D.check(m).every(r=>r.ok));const bad={...m,rules:[m.rules[2],...m.rules.slice(0,2)]};assert(D.check(bad).some(r=>!r.ok));assert.throws(()=>D.decide(m,{...s,distance:2001}));assert.throws(()=>D.validate({...m,settings:{...m.settings,step:201}}));assert.match(D.pseudocode(m),/Repeat at most 500/);assert.match(D.pseudocode(m),/≤ 800 mm/);console.log('Dynamic decision tests passed.');
+
+const basic={...m,settings:{...m.settings,limit:300},rules:m.rules.filter(r=>r.condition!=='bumper')};
+assert.equal(D.check(basic).length,8);assert(D.check(basic).every(r=>r.ok));assert.equal(D.check(basic).find(r=>r.name==='Contact without distance reading').action,'scan');
+const advanceBumper={...m,rules:m.rules.map(r=>r.condition==='bumper'?{...r,action:'advance'}:r)};assert(D.check(advanceBumper).every(r=>r.ok));
+const wrongBumper={...m,rules:m.rules.map(r=>r.condition==='bumper'?{...r,action:'scan'}:r)};assert(!D.check(wrongBumper).find(r=>r.name==='Contact without distance reading').ok);
+const badBasic={...basic,rules:[...basic.rules].reverse()};assert(!D.check(badBasic).find(r=>r.name==='Red edge + object').ok);
+console.log('Basic Search and Boundary-First rubric regression tests passed.');

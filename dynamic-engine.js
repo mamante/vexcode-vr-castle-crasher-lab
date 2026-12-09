@@ -1,0 +1,22 @@
+/* Pure decision model. This evaluates logical scenarios, not motion physics. */
+const DynamicCastle = (()=>{
+ const conditions={red:'Down Eye detects red',bumper:'Either bumper is pressed',near:'Object detected within threshold',found:'Front Distance detects an object',none:'No object detected'};
+ const actions={advance:'Drive forward one step',retreat:'Reverse and turn right',push:'Push forward one step',scan:'Turn right to search',stop:'Stop project'};
+ const defaults={threshold:800,step:50,reverse:200,search:15,recover:90,speed:50,limit:500};
+ const ranges={threshold:[1,2000],step:[1,200],reverse:[1,500],search:[1,180],recover:[1,180],speed:[1,100],limit:[1,10000]};
+ function settings(s){for(const [k,[lo,hi]] of Object.entries(ranges)){if(!Number.isInteger(s[k])||s[k]<lo||s[k]>hi)throw Error(k+' must be an integer from '+lo+' to '+hi);}return {...s};}
+ function validate(model){const s=settings(model.settings);if(!Array.isArray(model.rules)||model.rules.length>12||!Object.hasOwn(actions,model.fallback))throw Error('Invalid decision rules.');for(const r of model.rules)if(!Object.hasOwn(conditions,r.condition)||!Object.hasOwn(actions,r.action))throw Error('Invalid rule.');return {settings:s,rules:model.rules.map(r=>({...r})),fallback:model.fallback};}
+ function matches(c,t,s){switch(c){case 'red':return !!t.red;case 'bumper':return !!(t.left||t.right);case 'near':return !!t.found&&t.distance<=s.threshold;case 'found':return !!t.found;case 'none':return !t.found;default:throw Error('Unknown condition');}}
+ function decide(model,t){const m=validate(model);if(t.found&&(!Number.isFinite(t.distance)||t.distance<0||t.distance>2000))throw Error('Enter a distance between 0 and 2000 mm.');const i=m.rules.findIndex(r=>matches(r.condition,t,m.settings));return i<0?{index:-1,condition:'Otherwise',action:m.fallback}:{index:i,condition:conditions[m.rules[i].condition],action:m.rules[i].action};}
+ function cases(s){const t={red:false,found:false,distance:0,left:false,right:false};return [{name:'Red edge, no object',input:{...t,red:true},allowed:['retreat','stop']},{name:'Red edge + object',input:{...t,red:true,found:true,distance:Math.min(300,s.threshold)},allowed:['retreat','stop']},{name:'Red edge + bumper',input:{...t,red:true,left:true},allowed:['retreat','stop']},{name:'Nearby object',input:{...t,found:true,distance:Math.min(300,s.threshold)},allowed:['advance','push']},...(s.threshold<2000?[{name:'Object beyond threshold',input:{...t,found:true,distance:Math.min(2000,s.threshold+100)},allowed:['scan']}]:[]),{name:'No object ahead',input:t,allowed:['scan']},{name:'Bumper contact',input:{...t,right:true,found:true,distance:0},allowed:['advance','push','retreat']},{name:'Contact without distance reading',input:{...t,left:true},allowed:['push','retreat']}];}
+ function check(model){const m=validate(model),usesBumper=m.rules.some(r=>r.condition==='bumper');return cases(m.settings).map(c=>{const d=decide(m,c.input);let allowed=c.allowed;
+ // Advance and push serialize to the same bounded forward movement.
+ // Without a bumper rule, no distance reading is a search case, not a bumper recovery requirement.
+ if(c.name==='Contact without distance reading')allowed=usesBumper?['advance','push','retreat']:['advance','push','retreat','scan'];
+ return {...d,name:c.name,ok:allowed.includes(d.action)};});}
+ function actionText(a,s){return {advance:`drive forward for ${s.step} mm`,push:`push forward for ${s.step} mm`,retreat:`drive reverse for ${s.reverse} mm; turn right ${s.recover}°`,scan:`turn right ${s.search}°`,stop:'stop project'}[a];}
+ function pseudocode(model){const m=validate(model),s=m.settings;return ['Set drive and turn velocity to '+s.speed+'%','Repeat at most '+s.limit+' iterations:',...m.rules.map((r,i)=>'  '+(i?'ELSE IF ':'IF ')+conditions[r.condition]+(r.condition==='near'?` (≤ ${s.threshold} mm)`:'')+': '+actionText(r.action,s)),'  '+(m.rules.length?'ELSE: ':'')+actionText(m.fallback,s),'  Recheck sensors on next iteration','Stop project','Note: iteration limit is not a detector of castle clearance.'].join('\n');}
+ const example=()=>({settings:{...defaults},rules:[{condition:'red',action:'retreat'},{condition:'bumper',action:'push'},{condition:'near',action:'advance'}],fallback:'scan'});
+ return {conditions,actions,defaults,ranges,validate,decide,cases,check,pseudocode,actionText,example};
+})();
+if(typeof module!=='undefined')module.exports=DynamicCastle;
