@@ -1,7 +1,7 @@
 # VEXcode VR Castle Crasher Lab
 
 **PLTW Gateway · Automation and Robotics — Independent classroom resource**  
-Version 1.2.0 · Mike Amante · Technology Education · Perry Junior High School
+Version 1.3.0 · Mike Amante · Technology Education · Perry Junior High School
 
 A static instructional companion to VEXcode VR and the [VEXcode VR Drawing Lab](https://mamante.github.io/vexcode-vr-drawing-lab/). Students plan, program, test, and refine fixed routes and sensor-based autonomous algorithms. The lab supplements actual execution in VEXcode VR; it is not a physics simulator.
 
@@ -18,9 +18,8 @@ A static instructional companion to VEXcode VR and the [VEXcode VR Drawing Lab](
 
 1. **Plan It:** Choose a route or develop an ordered set of sensor rules; write pseudocode. Reveal optional distance and turn hints after estimating. The map and ordered route show suggested moves, rounded to whole numbers (initial calibrated orientation may require a decimal turn).
 2. **Guide Me:** Review relative turns and distance estimates or explore sensor conditions and algorithm settings.
-3. **Check My Work:** Check proposed movements using relative turns (default) or absolute headings, or predict and evaluate sensor scenarios.
-4. **Test & Refine:** Run the actual project in [VEXcode VR](https://vr.vex.com/), refine it and record results.
-5. **Document:** Download plans, reports and reflections; submit the required classroom work.
+3. **Test & Refine:** Build and test the actual route in [VEXcode VR](https://vr.vex.com/), refine it and record results. The fixed route planner no longer requires duplicate movement entry. The Dynamic Challenge retains its Check My Work sensor-scenario evaluation.
+4. **Document:** Download plans, reports and reflections; submit the required classroom work.
 
 Student work is not automatically saved. Download it before refreshing or leaving the page.
 
@@ -60,7 +59,7 @@ The teacher confirmed that both programs work in VEXcode VR. Both match all eigh
 Extract the release ZIP, then run:
 
 ```bash
-cd "$HOME/Downloads/Castle_Crasher_Lab_v1.2.0" && python3 -m http.server 8000 --bind 127.0.0.1
+cd "$HOME/Downloads/Castle_Crasher_Lab_v1.3.0" && python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open http://localhost:8000/. Stop the server with Control+C.
