@@ -1,11 +1,12 @@
-# Castle Crasher Lab v1.1.0 — acceptance checks
+# Castle Crasher Lab v1.2.0 — acceptance checks
 
 1. Extract the ZIP, open the folder containing `index.html` and start `python3 -m http.server 8000 --bind 127.0.0.1`. Open http://localhost:8000/.
 2. Verify Student Mode does not show the teacher-reference section.
 3. Verify the Questions section, teacher contact information and Teacher Access button at the bottom. Use Teacher Access in the footer; check the top banner, Show Solution link and Return to Student Mode button. Enter Teacher Mode and download all four Tested reference programs. Open each in VEXcode VR and reset before each run. The teacher previously confirmed that all four clear all five castles.
 4. Select a planning route and change the speed, precision or turn representation. Confirm the calculated preview and export update while the four fixed downloads remain unchanged.
 5. Click the castle target markers, switch between both strategies, and clear/reorder the route. Confirm both custom waypoints and student movement checking still work. Exit Teacher Mode and confirm the reference panel is hidden.
-6. Run `node test-engine.js` from the website folder for geometry and exporter regression checks.
+6. In Student Mode select both strategies; toggle Show distances and Show turns separately and together. Check map labels, route list, estimated total, Guide Me table, and downloaded plan. Reorder, remove, repeat and insert waypoints; verify hints recalculate. Enter the suggested relative turns and distances in Check My Work and compare endpoints. Switch to absolute headings, confirm the reset prompt, enter headings, and preview again. Verify all hints start hidden on reload.
+7. Run `node test-engine.js` from the website folder for geometry and exporter regression checks.
 
 The exact reference files have been copied without modification. JSON, XML, metadata and programmed travel totals have been checked. Version 0.3.2 passed in-memory Chromium UI interaction tests. Local HTTP acceptance remains pending. Field coordinates remain estimates; the geometric preview does not simulate collisions.
 
@@ -43,7 +44,7 @@ The exact reference files have been copied without modification. JSON, XML, meta
 
 ## Release check
 
-- Verify all three pages display the shared Castle Crasher favicon and version 1.1.0.
+- Verify all three pages display the shared Castle Crasher favicon and version 1.2.0.
 - Before publishing, confirm the local and Chromebook experience and check all relative asset links.
 
 ## Teacher Access password
